@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVA RUGS - Инновационные коврики для автомобиля</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B5A96;
+        }
+
+        .logo::before {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #8B5A96, #E785C7);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8B5A96;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8f4ff 0%, #ffe8f7 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #8B5A96, #A855F7);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 90, 150, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(45deg, #E785C7, #8B5A96);
+            border-radius: 15px;
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 120px;
+            top: 20%;
+            left: 60%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 80px;
+            top: 40%;
+            left: 40%;
+            animation-delay: 1s;
+        }
+
+        .shape:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            top: 60%;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(4) {
+            width: 50px;
+            height: 90px;
+            top: 10%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .shape:nth-child(5) {
+            width: 40px;
+            height: 40px;
+            top: 70%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* What is EVA Section */
+        .eva-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .eva-section h2 {
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        .eva-section .eva-highlight {
+            color: #8B5A96;
+            font-weight: bold;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .material-img {
+            background: linear-gradient(45deg, #333, #666), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="weave" patternUnits="userSpaceOnUse" width="4" height="4"><rect width="4" height="4" fill="%23333"/><rect width="2" height="2" fill="%23666"/><rect x="2" y="2" width="2" height="2" fill="%23666"/></pattern></defs><rect width="100" height="100" fill="url(%23weave)"/></svg>');
+        }
+
+        .quality-img {
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="%23999"/><circle cx="40" cy="25" r="2" fill="%23999"/><circle cx="60" cy="30" r="3" fill="%23999"/><circle cx="80" cy="35" r="2" fill="%23999"/><circle cx="30" cy="50" r="2" fill="%23999"/><circle cx="70" cy="55" r="3" fill="%23999"/><circle cx="15" cy="70" r="2" fill="%23999"/><circle cx="85" cy="75" r="3" fill="%23999"/></svg>');
+        }
+
+        .colors-img {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #dda0dd);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: linear-gradient(135deg, #E785C7 0%, #8B5A96 100%);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .benefit-card h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f9fa;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #666;
+            font-size: 14px;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #8B5A96;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #8B5A96;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 5px;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #A855F7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <img src="Group 3.png" alt="">  
+            <ul class="nav-links">
+                <li><a href="#products">Продукты</a></li>
+                <li><a href="#about">О компании</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Инновационные коврики для автомобиля</h1>
+                    <button class="cta-button">Заказать</button>
+                </div>
+                <img src="коврф 1.png" alt="">
+            </div>
+        </div>
+    </section>
+
+    <section class="eva-section">
+        <div class="container">
+            <h2>Что такое <span class="eva-highlight">EVA</span> коврики?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="image00004 1.jpg" alt="">
+                    <h3>Материал</h3>
+                    <p>EVA (этиленвинилацетат) - это современный полимерный материал, который обладает уникальными свойствами: водостойкостью, эластичностью и долговечностью. Материал не впитывает запахи и легко моется.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="file 1.jpg" alt="">
+                    <h3>Отличия</h3>
+                    <p>В отличие от обычных ковриков, EVA коврики имеют рельефную поверхность, которая обеспечивает отличное сцепление с обувью. Они не скользят по полу автомобиля и надежно фиксируются.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <img src="kov1-1-300x225 1.jpg" alt="">
+                    <h3>Расцветка</h3>
+                    <p>Широкая палитра цветов позволяет подобрать коврики под любой интерьер автомобиля. От классических черных и серых до ярких акцентных цветов - каждый найдет свой идеальный вариант.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><img src="Mask Group.png" alt=""></div>
+                    <h3>Надежная защита</h3>
+                    <p>Коврики EVA надежно защищают пол автомобиля от грязи, влаги и механических повреждений, продлевая срок службы салона.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon"><img src="Mask Group.png" alt=""></div>
+                    <h3>Водостойкость</h3>
+                    <p>Материал EVA не впитывает влагу, что делает коврики идеальными для использования в любых погодных условиях.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon"><img src="Mask Group.png" alt=""></div>
+                    <h3>Легкий уход</h3>
+                    <p>Коврики легко чистятся обычной водой с мылом, не требуют специальных средств ухода и быстро сохнут.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Наш социальные сети</h3>
+                    <img src="512px-Instagram_new 1.png" alt="">
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контактные телефоны</h3>
+                    <p>+996 550 30 31 32<br>
+                    +996 999 30 31 32</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Email</h3>
+                    <p>Основной: office@evarugs.com<br>
+                    Для заказов: orders@evarugs.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
